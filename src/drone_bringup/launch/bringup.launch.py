@@ -41,7 +41,9 @@ def generate_launch_description():
                 '--frame-id', 
                 'base_link', 
                 '--child-frame-id', 
-                'laser'
+                'laser',
+                '--yaw',
+                '3.14159'
             ],
         ),
 
