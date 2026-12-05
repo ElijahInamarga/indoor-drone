@@ -1,0 +1,67 @@
+import os
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    sllidar_launch = os.path.join(
+        get_package_share_directory('sllidar_ros2'), 
+        'launch', 
+        'sllidar_c1_launch.py'
+    )
+
+    rf2o_launch = os.path.join(
+        get_package_share_directory('rf2o_laser_odometry'), 
+        'launch', 
+        'rf2o_laser_odometry.launch.py'
+    )
+
+    slam_launch = os.path.join(
+        get_package_share_directory('slam_toolbox'), 
+        'launch', 
+        'online_async_launch.py'
+    )
+
+    slam_params = os.path.join(
+        get_package_share_directory('drone_bringup'), 
+        'config', 
+        'mapper_params_online_async.yaml'
+    )
+
+    return LaunchDescription([
+        # base_link -> laser
+        Node(
+            package='tf2_ros',
+            executable='static_transform_publisher',
+            arguments=[
+                '--frame-id', 
+                'base_link', 
+                '--child-frame-id', 
+                'laser'
+            ],
+        ),
+
+        # Lidar Driver
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(sllidar_launch)
+        ),
+
+        # odom -> base_link
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(rf2o_launch)
+        ),
+
+        # map -> odom
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(slam_launch),
+            launch_arguments={
+                'slam_params_file': slam_params,
+                'use_sim_time': 'false',
+            }.items(),
+        ),
+    ])
+
