@@ -56,7 +56,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             AnyLaunchDescriptionSource(mavros_launch),
             launch_arguments={
-                'fcu_url': '/dev/ttyACM0:115200',
+                'fcu_url': '/dev/serial/by-id/usb-ArduPilot_Pixhawk1_410049001251333531353431-if00:115200',
                 'namespace': 'mavros',
             }.items(),
         ),
@@ -77,7 +77,10 @@ def generate_launch_description():
 
         # Lidar Driver
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(sllidar_launch)
+            PythonLaunchDescriptionSource(sllidar_launch),
+            launch_arguments={
+                'serial_port': '/dev/serial/by-id/usb-Silicon_Labs_CP2102N_USB_to_UART_Bridge_Controller_986bd3793a31f111b6208f5f30d20014-if00-port0',
+            }.items(),
         ),
 
         # odom -> base_link
