@@ -70,6 +70,8 @@ def generate_launch_description():
                 'base_link', 
                 '--child-frame-id', 
                 'laser',
+
+                # LiDAR driver front is opposite of LiDAR sensor front
                 '--yaw',
                 '3.14159'
             ],
