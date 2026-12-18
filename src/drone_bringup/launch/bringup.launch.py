@@ -41,10 +41,24 @@ def generate_launch_description():
         'foxglove_bridge_launch.xml'
     )
 
+    mavros_launch = os.path.join(
+        get_package_share_directory('mavros'), 
+        'launch', 
+        'apm.launch'
+    )
+
     return LaunchDescription([
-        # Foxglove WebSocket bridge (ws://<pi-ip>:8765)
+        # Port 8765
         IncludeLaunchDescription(
-            AnyLaunchDescriptionSource(foxglove_launch)
+            AnyLaunchDescriptionSource(foxglove_launch),
+        ),
+
+        IncludeLaunchDescription(
+            AnyLaunchDescriptionSource(mavros_launch),
+            launch_arguments={
+                'fcu_url': '/dev/ttyACM0:115200',
+                'namespace': 'mavros',
+            }.items(),
         ),
 
         # base_link -> laser
@@ -80,4 +94,3 @@ def generate_launch_description():
             }.items(),
         ),
     ])
-
