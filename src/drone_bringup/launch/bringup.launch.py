@@ -3,7 +3,10 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.launch_description_sources import (
+    AnyLaunchDescriptionSource,
+    PythonLaunchDescriptionSource,
+)
 from launch_ros.actions import Node
 
 
@@ -32,7 +35,18 @@ def generate_launch_description():
         'mapper_params_online_async.yaml'
     )
 
+    foxglove_launch = os.path.join(
+        get_package_share_directory('foxglove_bridge'),
+        'launch',
+        'foxglove_bridge_launch.xml'
+    )
+
     return LaunchDescription([
+        # Foxglove WebSocket bridge (ws://<pi-ip>:8765)
+        IncludeLaunchDescription(
+            AnyLaunchDescriptionSource(foxglove_launch)
+        ),
+
         # base_link -> laser
         Node(
             package='tf2_ros',
