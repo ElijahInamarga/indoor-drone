@@ -24,7 +24,7 @@ setup(
     zip_safe=True,
     maintainer='ElijahInamarga',
     maintainer_email='elijahcek@gmail.com',
-    description='Bring up SLAM stack',
+    description='Bring up stack',
     license='MIT',
     extras_require={
         'test': [

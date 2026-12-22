@@ -13,7 +13,7 @@ class PosePublisher(Node):
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.last_stamp = None
-        self.publisher = self.create_publisher(PoseStamped, 'mavros/vision_pose/pose', 10)
+        self.publisher = self.create_publisher(PoseStamped, '/mavros/vision_pose/pose', 10)
         self.timer = self.create_timer(1.0 / 30.0, self.on_timer)   # 30 Hz
 
     def on_timer(self):

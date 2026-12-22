@@ -98,4 +98,11 @@ def generate_launch_description():
                 'use_sim_time': 'false',
             }.items(),
         ),
+
+        # map -> base_link pose publish to flight controller
+        Node(
+            package='drone_ctrl',
+            executable='pose_publisher',
+            output='screen',
+        ),
     ])
