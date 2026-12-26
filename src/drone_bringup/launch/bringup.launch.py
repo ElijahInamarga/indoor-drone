@@ -101,14 +101,14 @@ def generate_launch_description():
 
         # map -> base_link pose publish to flight controller
         Node(
-            package='drone_ctrl',
+            package='drone_bridge',
             executable='pose_publisher',
             output='screen',
         ),
 
         # set estimator origin
         Node(
-            package='drone_ctrl',
+            package='drone_bridge',
             executable='origin_publisher',
             output='screen',
 

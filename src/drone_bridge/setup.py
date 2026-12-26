@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'drone_ctrl'
+package_name = 'drone_bridge'
 
 setup(
     name=package_name,
@@ -25,8 +25,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'pose_publisher = drone_ctrl.pose_publisher:main',
-            'origin_publisher = drone_ctrl.origin_publisher:main',
+            'pose_publisher = drone_bridge.pose_publisher:main',
+            'origin_publisher = drone_bridge.origin_publisher:main',
         ],
     },
 )
