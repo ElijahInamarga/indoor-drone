@@ -105,4 +105,17 @@ def generate_launch_description():
             executable='pose_publisher',
             output='screen',
         ),
+
+        # set estimator origin
+        Node(
+            package='drone_ctrl',
+            executable='origin_publisher',
+            output='screen',
+
+            # example coordinates
+            parameters=[{
+                'latitude': 37.0,
+                'longitude': -122.0,
+            }]
+        )
     ])

@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
             'pose_publisher = drone_ctrl.pose_publisher:main',
+            'origin_publisher = drone_ctrl.origin_publisher:main',
         ],
     },
 )
